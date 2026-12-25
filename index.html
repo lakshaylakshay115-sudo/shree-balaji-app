@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Shree Balaji Supplies</title>
+<style>
+  :root {
+    --navy: #0b2139;
+    --navy-light: #133152;
+    --orange: #ea580c;
+    --orange-dark: #c2410c;
+    --orange-soft: #fff1e8;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #526071;
+    --border: #dfe5ec;
+    --danger: #dc2626;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #dbe2ea;
+    color: var(--text);
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: 104px;
+    box-shadow: 0 0 32px rgba(11, 33, 57, 0.16);
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(11, 33, 57, 0.25);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fb923c, var(--orange));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(234, 88, 12, 0.4);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #ffd8be;
+  }
+
+  .cart-pill {
+    flex-shrink: 0;
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.45);
+  }
+
+  .cart-count {
+    background: #fff;
+    color: var(--orange-dark);
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  /* Hero */
+  .hero {
+    margin: 14px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #0b2139 0%, #1d3c61 65%, #c2410c 145%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(234, 88, 12, 0.28);
+    border: 1px solid rgba(251, 146, 60, 0.6);
+    color: #ffe2cc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .hero h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  .section-title {
+    margin: 18px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .section-title span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange-dark);
+    background: var(--orange-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Product Grid */
+  .grid {
+    padding: 0 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    background: #eef2f6;
+  }
+
+  .card-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .item-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .item-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .rate-box {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .qty-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .qty-btn {
+    border: none;
+    background: #e2e8f0;
+    color: var(--navy);
+    height: 44px;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .qty-btn:active {
+    background: #cbd5e1;
+  }
+
+  .qty-val {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .add-btn {
+    margin-top: auto;
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 8px 6px;
+    box-shadow: 0 3px 8px rgba(234, 88, 12, 0.28);
+  }
+
+  .add-btn:active {
+    background: var(--orange-dark);
+    transform: scale(0.98);
+  }
+
+  .add-btn.added {
+    background: var(--navy);
+  }
+
+  /* Order Section */
+  .order-card {
+    margin: 18px 14px 14px;
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(11, 33, 57, 0.1);
+  }
+
+  .order-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .order-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .clear-btn {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+
+  .empty-cart {
+    text-align: center;
+    padding: 20px 12px;
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .cart-item-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cart-item-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .cart-item-meta {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .mini-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .mini-btn.del {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fef2f2;
+    font-size: 16px;
+  }
+
+  .total-bar {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .total-amt {
+    color: var(--orange-dark);
+    font-size: 16px;
+    text-align: right;
+  }
+
+  /* Form */
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+  }
+
+  .mode-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .mode-btn {
+    min-height: 50px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: var(--navy);
+    border-color: var(--orange);
+    color: #fff;
+  }
+
+  /* Big CTAs */
+  .wa-btn {
+    width: 100%;
+    min-height: 58px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #22c55e 0%, var(--green) 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.38);
+    margin-bottom: 10px;
+  }
+
+  .wa-btn:active {
+    background: var(--green-dark);
+    transform: scale(0.985);
+  }
+
+  .call-btn-inline {
+    width: 100%;
+    min-height: 54px;
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .shop-info {
+    margin: 0 14px 16px;
+    background: var(--navy);
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .shop-info strong {
+    color: #fff;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Fixed Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    z-index: 50;
+    background: #fff;
+    border-top: 1.5px solid var(--border);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .bb-call {
+    min-height: 54px;
+    border-radius: 14px;
+    border: none;
+    background: var(--navy);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .bb-order {
+    min-height: 54px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 86px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 60;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M3 21h18v-2H3v2zm2-4h4v-7H5v7zm6 0h4V4h-4v13zm6 0h2v-5h-2v5z" fill="#ffffff"/>
+          <path d="M10 4l3-2 3 2H10z" fill="#0b2139"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Shree Balaji Supplies</h1>
+        <p>श्री बालाजी बिल्डिंग मटेरियल • बहादुरगढ़</p>
+      </div>
+    </div>
+    <button class="cart-pill" type="button" onclick="scrollToOrder()">
+      <span>ऑर्डर</span>
+      <span class="cart-count" id="headerCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <span class="hero-badge">सीधी दुकान से सप्लाई • तेज़ डिलीवरी</span>
+    <h2>घर व दुकान बनाने का पूरा सामान एक ही जगह</h2>
+    <p>नीचे सामान चुनें, मात्रा बढ़ाएं और सीधे WhatsApp पर ऑर्डर भेजें या कॉल करें।</p>
+  </section>
+
+  <!-- Material List -->
+  <div class="section-title">
+    <h2>सामान की लिस्ट</h2>
+    <span>8 सामान</span>
+  </div>
+
+  <main class="grid" id="productGrid"></main>
+
+  <!-- Order Section -->
+  <section class="order-card" id="orderSection">
+    <div class="order-head">
+      <h2>आपका ऑर्डर (<span id="orderTotalQty">0</span>)</h2>
+      <button type="button" class="clear-btn" onclick="clearCart()">साफ़ करें</button>
+    </div>
+
+    <div id="cartContainer"></div>
+
+    <div class="total-bar">
+      <span>कुल अनुमानित कीमत</span>
+      <span class="total-amt" id="totalAmount">रेट WhatsApp पर</span>
+    </div>
+
+    <div class="mode-row">
+      <button type="button" class="mode-btn active" id="modeDelivery" onclick="setMode('DELIVERY')">ट्रॉली / डिलीवरी</button>
+      <button type="button" class="mode-btn" id="modePickup" onclick="setMode('PICKUP')">दुकान से खुद लें</button>
+    </div>
+
+    <div class="field">
+      <label for="custName">आपका नाम *</label>
+      <input id="custName" type="text" placeholder="जैसे: रमेश कुमार" autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label for="custPhone">मोबाइल नंबर *</label>
+      <input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel" />
+    </div>
+
+    <div class="field" id="addressField">
+      <label for="custAddress">गाँव / पूरा पता *</label>
+      <textarea id="custAddress" rows="2" placeholder="गाँव, गली / प्लॉट नंबर, नज़दीकी पहचान लिखें"></textarea>
+    </div>
+
+    <button type="button" class="wa-btn" onclick="sendWhatsAppOrder()">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.82 1.98.89 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/>
+      </svg>
+      <span>WhatsApp से ऑर्डर भेजें</span>
+    </button>
+
+    <button type="button" class="call-btn-inline" onclick="callShop()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+      </svg>
+      <span>दुकान पर कॉल करें</span>
+    </button>
+  </section>
+
+  <!-- Shop Footer Info -->
+  <footer class="shop-info">
+    <strong>Shree Balaji Supplies</strong>
+    Near Omaxe City, Near Aarti Atta Mill, Bahadurgarh, Haryana
+  </footer>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-bar" aria-label="मुख्य बटन">
+    <button type="button" class="bb-call" onclick="callShop()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+      </svg>
+      <span>कॉल करें</span>
+    </button>
+    <button type="button" class="bb-order" onclick="scrollToOrder()">
+      <span>ऑर्डर देखें (<span id="bottomCount">0</span>)</span>
+    </button>
+  </nav>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Dukaan ka WhatsApp aur Call number yahan daalein (jaise: "9198XXXXXXXX")
+  const SHOP_WHATSAPP_NUMBER = "";
+  const SHOP_CALL_NUMBER = "";
+
+  // Agar rate dalna ho to rate me number likhein (0 = "रेट पूछें")
+  const PRODUCTS = [
+    {
+      id: "cement",
+      name: "Cement (सीमेंट)",
+      unit: "बोरी",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#e5e7eb"/><ellipse cx="120" cy="152" rx="74" ry="12" fill="#9ca3af" opacity="0.5"/><rect x="64" y="34" width="112" height="118" rx="16" fill="#6b7280"/><rect x="64" y="34" width="112" height="24" rx="10" fill="#4b5563"/><rect x="76" y="76" width="88" height="44" rx="8" fill="#ea580c"/><text x="120" y="103" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="sans-serif">CEMENT</text><text x="120" y="138" text-anchor="middle" fill="#e5e7eb" font-size="12" font-weight="700" font-family="sans-serif">50 KG BAG</text></svg>`
+    },
+    {
+      id: "sariya",
+      name: "Sariya (सरिया)",
+      unit: "कुंतल",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#dbeafe"/><rect x="20" y="54" width="200" height="12" rx="6" fill="#334155"/><rect x="20" y="78" width="200" height="12" rx="6" fill="#475569"/><rect x="20" y="102" width="200" height="12" rx="6" fill="#1e293b"/><rect x="20" y="126" width="200" height="12" rx="6" fill="#334155"/><path d="M40 54l12 12M70 54l12 12M100 54l12 12M130 54l12 12M160 54l12 12M190 54l12 12" stroke="#94a3b8" stroke-width="3"/><rect x="65" y="20" width="110" height="24" rx="12" fill="#0b2139"/><text x="120" y="36" text-anchor="middle" fill="#fb923c" font-size="12" font-weight="800" font-family="sans-serif">TMT STEEL</text></svg>`
+    },
+    {
+      id: "reta",
+      name: "Reta (रेता)",
+      unit: "ट्रॉली",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#fef3c7"/><path d="M18 148 Q120 12 222 148 Z" fill="#d97706"/><path d="M38 148 Q120 34 202 148 Z" fill="#f59e0b"/><circle cx="90" cy="112" r="3" fill="#92400e"/><circle cx="122" cy="96" r="3" fill="#92400e"/><circle cx="148" cy="122" r="3" fill="#92400e"/><circle cx="108" cy="130" r="3" fill="#b45309"/><circle cx="136" cy="108" r="2.5" fill="#78350f"/><rect x="65" y="146" width="110" height="12" rx="6" fill="#92400e" opacity="0.35"/></svg>`
+    },
+    {
+      id: "bajri",
+      name: "Bajri (बजरी)",
+      unit: "ट्रॉली",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#e2e8f0"/><path d="M24 148 Q120 26 216 148 Z" fill="#64748b"/><circle cx="120" cy="84" r="14" fill="#475569"/><circle cx="92" cy="106" r="15" fill="#334155"/><circle cx="146" cy="106" r="15" fill="#475569"/><circle cx="70" cy="132" r="16" fill="#64748b"/><circle cx="106" cy="130" r="17" fill="#1e293b"/><circle cx="140" cy="132" r="16" fill="#334155"/><circle cx="172" cy="132" r="14" fill="#475569"/><circle cx="118" cy="106" r="11" fill="#94a3b8"/></svg>`
+    },
+    {
+      id: "eent",
+      name: "Eent (ईंट)",
+      unit: "हज़ार",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#ffedd5"/><g stroke="#7c2d12" stroke-width="2"><rect x="34" y="114" width="84" height="34" rx="5" fill="#c2410c"/><rect x="122" y="114" width="84" height="34" rx="5" fill="#b45309"/><rect x="76" y="76" width="88" height="34" rx="5" fill="#dc2626"/><rect x="34" y="76" width="38" height="34" rx="5" fill="#ea580c"/><rect x="168" y="76" width="38" height="34" rx="5" fill="#ea580c"/><rect x="54" y="38" width="66" height="34" rx="5" fill="#c2410c"/><rect x="124" y="38" width="62" height="34" rx="5" fill="#b91c1c"/></g></svg>`
+    },
+    {
+      id: "tiles",
+      name: "Tiles (टाइल्स)",
+      unit: "पेटी",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#f1f5f9"/><g transform="translate(46,24)"><rect x="0" y="0" width="70" height="62" rx="6" fill="#0b2139"/><rect x="78" y="0" width="70" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="0" y="70" width="70" height="62" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/><rect x="78" y="70" width="70" height="62" rx="6" fill="#ea580c"/><path d="M90 12L136 50M12 82L58 120" stroke="#94a3b8" stroke-width="2" opacity="0.5"/></g></svg>`
+    },
+    {
+      id: "paint",
+      name: "Paint (पेंट)",
+      unit: "बाल्टी",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#e0f2fe"/><path d="M74 52h92l-10 98H84L74 52z" fill="#ffffff" stroke="#0b2139" stroke-width="3"/><rect x="70" y="42" width="100" height="16" rx="8" fill="#0b2139"/><rect x="79" y="84" width="82" height="36" fill="#ea580c"/><path d="M84 58c8 18 14 26 22 26s10-16 18-16 12 22 20 22c6 0 10-14 14-32z" fill="#0ea5e9"/><text x="120" y="108" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="sans-serif">PAINT</text></svg>`
+    },
+    {
+      id: "pipe",
+      name: "Pipe (पाइप)",
+      unit: "पीस",
+      rate: 0,
+      svg: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#ecfeff"/><rect x="26" y="48" width="188" height="24" rx="12" fill="#0284c7"/><ellipse cx="40" cy="60" rx="8" ry="12" fill="#0b2139"/><rect x="26" y="84" width="188" height="24" rx="12" fill="#64748b"/><ellipse cx="40" cy="96" rx="8" ry="12" fill="#1e293b"/><rect x="26" y="120" width="188" height="24" rx="12" fill="#0ea5e9"/><ellipse cx="40" cy="132" rx="8" ry="12" fill="#0b2139"/></svg>`
+    }
+  ];
+
+  const selectedQty = {};
+  const cart = {};
+  let deliveryMode = "DELIVERY";
+  let toastTimer = null;
+
+  PRODUCTS.forEach(p => { selectedQty[p.id] = 1; });
+
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = PRODUCTS.map(p => {
+      const rateText = p.rate > 0 ? `₹${p.rate} / ${p.unit}` : `रेट पूछें / ${p.unit}`;
+      const inCart = cart[p.id] || 0;
+      return `
+        <article class="card">
+          <div class="card-img">${p.svg}</div>
+          <div class="card-body">
+            <div>
+              <h3 class="item-name">${p.name}</h3>
+              <p class="item-sub">मात्रा: ${p.unit} के हिसाब से</p>
+            </div>
+            <div class="rate-box">${rateText}</div>
+            <div class="qty-row">
+              <button type="button" class="qty-btn" aria-label="मात्रा घटाएं" onclick="changeCardQty('${p.id}', -1)">−</button>
+              <span class="qty-val" id="qty-${p.id}">${selectedQty[p.id]}</span>
+              <button type="button" class="qty-btn" aria-label="मात्रा बढ़ाएं" onclick="changeCardQty('${p.id}', 1)">+</button>
+            </div>
+            <button type="button" class="add-btn ${inCart ? "added" : ""}" id="add-${p.id}" onclick="addToCart('${p.id}')">
+              ${inCart ? `और जोड़ें (${inCart} है)` : "ऑर्डर में जोड़ें"}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function changeCardQty(id, delta) {
+    selectedQty[id] = Math.max(1, (selectedQty[id] || 1) + delta);
+    const el = document.getElementById(`qty-${id}`);
+    if (el) el.textContent = selectedQty[id];
+  }
+
+  function addToCart(id) {
+    const qty = selectedQty[id] || 1;
+    cart[id] = (cart[id] || 0) + qty;
+    const product = PRODUCTS.find(p => p.id === id);
+    showToast(`${qty} ${product.unit} ${product.name} ऑर्डर में जुड़ गया`);
+    selectedQty[id] = 1;
+    renderProducts();
+    renderCart();
+  }
+
+  function changeCartQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) {
+      delete cart[id];
+    } else {
+      cart[id] = next;
+    }
+    renderProducts();
+    renderCart();
+  }
+
+  function removeCartItem(id) {
+    delete cart[id];
+    renderProducts();
+    renderCart();
+  }
+
+  function clearCart() {
+    Object.keys(cart).forEach(k => delete cart[k]);
+    renderProducts();
+    renderCart();
+    showToast("ऑर्डर लिस्ट साफ़ कर दी गई");
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartContainer");
+    const ids = Object.keys(cart);
+    const totalCount = ids.reduce((sum, id) => sum + cart[id], 0);
+    let totalAmount = 0;
+    let hasUnknownRate = false;
+
+    document.getElementById("headerCount").textContent = totalCount;
+    document.getElementById("bottomCount").textContent = totalCount;
+    document.getElementById("orderTotalQty").textContent = totalCount;
+
+    if (ids.length === 0) {
+      container.innerHTML = `<div class="empty-cart">अभी कोई सामान नहीं चुना गया है।<br/>ऊपर से सामान के नीचे "ऑर्डर में जोड़ें" दबाएं।</div>`;
+      document.getElementById("totalAmount").textContent = "रेट WhatsApp पर";
+      return;
+    }
+
+    container.innerHTML = `<div class="cart-list">${ids.map(id => {
+      const p = PRODUCTS.find(item => item.id === id);
+      const q = cart[id];
+      const lineTotal = p.rate > 0 ? p.rate * q : 0;
+      if (p.rate > 0) totalAmount += lineTotal;
+      else hasUnknownRate = true;
+      const lineLabel = p.rate > 0 ? `₹${lineTotal}` : "रेट पूछें";
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${p.name}</div>
+            <div class="cart-item-meta">${q} ${p.unit} • ${lineLabel}</div>
+          </div>
+          <div class="mini-controls">
+            <button type="button" class="mini-btn" aria-label="घटाएं" onclick="changeCartQty('${id}', -1)">−</button>
+            <button type="button" class="mini-btn" aria-label="बढ़ाएं" onclick="changeCartQty('${id}', 1)">+</button>
+            <button type="button" class="mini-btn del" aria-label="हटाएं" onclick="removeCartItem('${id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("")}</div>`;
+
+    let totalText = "रेट WhatsApp पर";
+    if (totalAmount > 0 && hasUnknownRate) totalText = `₹${totalAmount} + अन्य रेट`;
+    else if (totalAmount > 0) totalText = `₹${totalAmount}`;
+    document.getElementById("totalAmount").textContent = totalText;
+  }
+
+  function setMode(mode) {
+    deliveryMode = mode;
+    document.getElementById("modeDelivery").classList.toggle("active", mode === "DELIVERY");
+    document.getElementById("modePickup").classList.toggle("active", mode === "PICKUP");
+    document.getElementById("addressField").style.display = mode === "DELIVERY" ? "block" : "none";
+  }
+
+  function scrollToOrder() {
+    document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function sendWhatsAppOrder() {
+    const ids = Object.keys(cart);
+    if (ids.length === 0) {
+      showToast("पहले ऊपर से कम से कम एक सामान चुनें");
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      return;
+    }
+
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
+    const address = document.getElementById("custAddress").value.trim();
+
+    if (!name) {
+      showToast("कृपया अपना नाम लिखें");
+      document.getElementById("custName").focus();
+      return;
+    }
+    if (phone.length < 10) {
+      showToast("कृपया 10 अंकों का सही मोबाइल नंबर लिखें");
+      document.getElementById("custPhone").focus();
+      return;
+    }
+    if (deliveryMode === "DELIVERY" && !address) {
+      showToast("कृपया गाँव / पूरा पता लिखें");
+      document.getElementById("custAddress").focus();
+      return;
+    }
+
+    let lines = [
+      "*Shree Balaji Supplies - नया ऑर्डर*",
+      "--------------------------------"
+    ];
+
+    let total = 0;
+    let unknown = false;
+
+    ids.forEach((id, i) => {
+      const p = PRODUCTS.find(item => item.id === id);
+      const q = cart[id];
+      if (p.rate > 0) {
+        const sub = p.rate * q;
+        total += sub;
+        lines.push(`${i + 1}. ${p.name} - ${q} ${p.unit} (₹${p.rate} = ₹${sub})`);
+      } else {
+        unknown = true;
+        lines.push(`${i + 1}. ${p.name} - ${q} ${p.unit} (रेट पूछना है)`);
+      }
+    });
+
+    lines.push("--------------------------------");
+    const totalLabel = total > 0 && unknown ? `₹${total} + बाकी रेट` : total > 0 ? `₹${total}` : "रेट WhatsApp पर कन्फर्म करें";
+    lines.push(`*कुल कीमत:* ${totalLabel}`);
+    lines.push("");
+    lines.push("*ग्राहक की जानकारी:*");
+    lines.push(`नाम: ${name}`);
+    lines.push(`मोबाइल: ${phone}`);
+    lines.push(`सामान कैसे चाहिए: ${deliveryMode === "PICKUP" ? "दुकान से खुद लेंगे" : "ट्रॉली / साइट डिलीवरी"}`);
+    if (deliveryMode === "DELIVERY") {
+      lines.push(`गाँव / पता: ${address}`);
+    } else {
+      lines.push("दुकान का पता: Near Omaxe City, Near Aarti Atta Mill, Bahadurgarh");
+    }
+    lines.push("");
+    lines.push("कृपया रेट और सामान भेजने का समय बताएं।");
+
+    const message = encodeURIComponent(lines.join("\n"));
+    const cleanPhone = SHOP_WHATSAPP_NUMBER.replace(/\D/g, "");
+    const url = cleanPhone
+      ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${message}`
+      : `https://api.whatsapp.com/send?text=${message}`;
+
+    window.open(url, "_blank");
+  }
+
+  function callShop() {
+    const cleanPhone = SHOP_CALL_NUMBER.replace(/[^\d+]/g, "");
+    if (!cleanPhone) {
+      showToast("दुकान का नंबर अभी सेट नहीं है। कोड में SHOP_CALL_NUMBER लिखें।");
+      return;
+    }
+    window.location.href = `tel:${cleanPhone}`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
